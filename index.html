@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMKM Chain - Akuntansi Digital Berbasis Blockchain</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+              dark: '#082f49'
+            },
+            chain: {
+              50: '#f5f3ff',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              900: '#4c1d95'
+            }
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+            body: ['Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Roboto', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Inter', sans-serif; }
+    .screen-view { display: none; }
+    .screen-view.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <button onclick="goToScreen('screen-1')" class="flex items-center gap-2.5 focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-chain-600 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div class="text-left">
+          <span class="font-heading font-extrabold text-xl tracking-tight text-slate-900 flex items-center gap-1">
+            UMKM<span class="text-brand-600">Chain</span>
+          </span>
+          <span class="text-[10px] text-slate-400 block -mt-1 tracking-wider uppercase font-semibold">Triple-Entry Ledger</span>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold text-slate-600">
+        <button onclick="goToScreen('screen-1')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-1">Beranda</button>
+        <button onclick="goToScreen('screen-3')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-3">Dashboard UMKM</button>
+        <button onclick="goToScreen('screen-4')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-4">Input Kas</button>
+        <button onclick="goToScreen('screen-5')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-5">Blockchain Ledger</button>
+        <button onclick="goToScreen('screen-6')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-6">Laporan & Analisis</button>
+        <button onclick="goToScreen('screen-8')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-8">Credit Scoring</button>
+        <button onclick="goToScreen('screen-9')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-9">Portal Bank</button>
+        <button onclick="goToScreen('screen-11')" class="nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition" data-screen="screen-11">Pentahelix</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div id="user-badge" class="hidden sm:flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-lg text-xs font-medium text-slate-700 border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="current-role-text">Pelaku UMKM (Aktif)</span>
+        </div>
+        <button onclick="goToScreen('screen-2')" class="px-3.5 py-2 text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-lg shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="key" class="w-3.5 h-3.5"></i> Masuk / Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-slate-900 text-white border-b border-slate-800 px-4 py-2 overflow-x-auto text-[11px] flex items-center gap-2 whitespace-nowrap scrollbar-none">
+    <span class="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Navigasi 12 Layar:</span>
+    <span class="text-slate-600">|</span>
+    <button onclick="goToScreen('screen-1')" class="quick-btn px-2 py-0.5 rounded bg-brand-700 text-white font-semibold">L1: Landing Page</button>
+    <button onclick="goToScreen('screen-2')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L2: Autentikasi</button>
+    <button onclick="goToScreen('screen-3')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L3: Dashboard</button>
+    <button onclick="goToScreen('screen-4')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L4: Input Transaksi</button>
+    <button onclick="goToScreen('screen-5')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L5: Triple-Entry</button>
+    <span class="text-slate-600">|</span>
+    <button onclick="goToScreen('screen-6')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L6: Laporan</button>
+    <button onclick="goToScreen('screen-7')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L7: Kas Bisnis vs Pribadi</button>
+    <button onclick="goToScreen('screen-8')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L8: Credit Score</button>
+    <button onclick="goToScreen('screen-9')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L9: Bank Audit</button>
+    <button onclick="goToScreen('screen-10')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L10: Pengajuan KUR</button>
+    <span class="text-slate-600">|</span>
+    <button onclick="goToScreen('screen-11')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L11: Pendampingan</button>
+    <button onclick="goToScreen('screen-12')" class="quick-btn px-2 py-0.5 rounded hover:bg-slate-800 text-slate-300">L12: Sertifikasi Digital</button>
+  </div>
+
+  <main class="flex-grow">
+
+    <section id="screen-1" class="screen-view active">
+      <div class="py-16 lg:py-24 bg-gradient-to-br from-brand-900 via-slate-900 to-chain-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold uppercase tracking-wider">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-brand-400"></i> Next-Gen Accounting Infrastructure
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+              Akuntansi Digital Berbasis Blockchain untuk UMKM <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-chain-400">Transparan & Mudah Akses Pembiayaan</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Tinggalkan pembukuan manual yang rentan hilang dan ditolak perbankan. Catat transaksi harian dengan validasi *Triple-Entry Blockchain* otomatis untuk membangun reputasi kredit terpercaya.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+              <button onclick="goToScreen('screen-4')" class="px-6 py-3.5 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/30 transition flex items-center gap-2 text-sm">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Mulai Catat Transaksi
+              </button>
+              
+              <button onclick="goToScreen('screen-9')" class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold rounded-xl transition flex items-center gap-2 text-sm">
+                <i data-lucide="building" class="w-4 h-4 text-chain-400"></i> Portal Verifikasi Bank
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-slate-800/70 backdrop-blur-md p-6 rounded-2xl border border-slate-700/80 shadow-2xl space-y-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-2">
+                <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Realitas Agregat Nasional
+              </h3>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800">
+                  <p class="text-3xl font-extrabold text-white">61,07%</p>
+                  <p class="text-xs text-slate-400 mt-1 font-medium">Kontribusi terhadap PDB Nasional</p>
+                </div>
+                <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800">
+                  <p class="text-3xl font-extrabold text-amber-400">77,5%</p>
+                  <p class="text-xs text-slate-400 mt-1 font-medium">UMKM Belum Memiliki Laporan Finansial Standar</p>
+                </div>
+              </div>
+
+              <div class="p-4 bg-brand-950/60 rounded-xl border border-brand-800/50 flex items-start gap-3">
+                <i data-lucide="zap" class="w-5 h-5 text-brand-400 shrink-0 mt-0.5"></i>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Solusi UMKM Chain:</strong> Mengubah pencatatan kas biasa menjadi bukti buku besar kriptografi yang diakui regulasi OJK & standar verifikasi bank (KUR/UMi).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-2" class="screen-view py-16 bg-slate-100">
+      <div class="max-w-md mx-auto px-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6">
+          <div class="text-center space-y-2">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mx-auto">
+              <i data-lucide="key-round" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900">Portal Masuk UMKM Chain</h2>
+            <p class="text-xs text-slate-500">Pilih jenis portal dan masukkan kata sandi akses Anda.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Akses Portal:</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectRole('umkm')" id="role-btn-umkm" class="p-3 border-2 border-brand-600 bg-brand-50 text-brand-900 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition">
+                <i data-lucide="store" class="w-4 h-4 text-brand-600"></i> Pelaku UMKM
+              </button>
+              <button type="button" onclick="selectRole('bank')" id="role-btn-bank" class="p-3 border-2 border-slate-200 bg-white text-slate-600 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition hover:border-slate-300">
+                <i data-lucide="landmark" class="w-4 h-4 text-slate-500"></i> Lembaga Bank / Fintech
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleAuthLogin(event)" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1" id="pass-label-text">Kata Sandi Pelaku UMKM</label>
+              <input 
+                type="password" 
+                id="portal-password" 
+                required 
+                placeholder="Masukkan kata sandi akses..." 
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600 font-mono" 
+              />
+              <p id="login-error-msg" class="text-[11px] text-red-600 font-semibold mt-1.5 hidden"></p>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-lg transition shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-3" class="screen-view py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-2xl font-bold text-slate-900">Warung Kopi &amp; Roti Sejahtera</h2>
+              <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded-full text-[10px] flex items-center gap-1">
+                <i data-lucide="check-circle" class="w-3 h-3"></i> NIB: 12093847291
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Pemilik Usaha: <strong class="text-slate-800">Isna Mazayana</strong> &bull; Sektor: Kuliner (F&amp;B)</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="goToScreen('screen-4')" class="px-3.5 py-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Transaksi
+            </button>
+            <button onclick="goToScreen('screen-6')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-200 transition flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Lihat Laporan
+            </button>
+            <button onclick="goToScreen('screen-10')" class="px-3.5 py-2 bg-chain-600 hover:bg-chain-700 text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5">
+              <i data-lucide="banknote" class="w-3.5 h-3.5"></i> Pengajuan KUR/UMi
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Total Kas Masuk (Agustus 2026)</p>
+              <h3 class="text-2xl font-extrabold text-emerald-600 mt-1" id="dash-kas-masuk">Rp 48.750.000</h3>
+              <p class="text-[10px] text-slate-400 mt-0.5">Dari 421 struk penjualan</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="arrow-down-left" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Total Kas Keluar (Operasional)</p>
+              <h3 class="text-2xl font-extrabold text-rose-600 mt-1" id="dash-kas-keluar">Rp 23.400.000</h3>
+              <p class="text-[10px] text-slate-400 mt-0.5">Bahan baku, gaji &amp; utilitas</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Saldo Kas Bersih Usaha</p>
+              <h3 class="text-2xl font-extrabold text-brand-900 mt-1" id="dash-saldo-usaha">Rp 25.350.000</h3>
+              <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">&uarr; 14,2% dari bulan lalu</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-slate-900 via-brand-950 to-chain-950 p-6 rounded-2xl text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold rounded text-[10px] uppercase">Status: Terverifikasi Blockchain</span>
+              <span class="text-xs text-slate-400">Blok Terakhir #40291</span>
+            </div>
+            <h4 class="text-base font-bold text-white">Cryptographic Hash Ledger Aktif</h4>
+            <p class="font-mono text-xs text-brand-300 bg-black/40 px-3 py-1.5 rounded-lg border border-slate-700/60 overflow-x-auto">
+              0x9f8b7a123cde456890123456789abcdef1029384756abcdef1234567890abcd
+            </p>
+          </div>
+          <button onclick="goToScreen('screen-5')" class="px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl transition whitespace-nowrap shadow-md">
+            Buka Triple-Entry Ledger &rarr;
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="screen-4" class="screen-view py-8">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-md space-y-6">
+          
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+                <i data-lucide="edit-3" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900">Pencatatan Transaksi Baru</h3>
+                <p class="text-xs text-slate-500">Otomatis divalidasi ke dalam rantai blok Triple-Entry.</p>
+              </div>
+            </div>
+            <button onclick="goToScreen('screen-3')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+
+          <form onsubmit="handleSaveTransaction(event)" class="space-y-5 text-xs">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tanggal Transaksi</label>
+                <input type="date" id="tx-date" required value="2026-08-31" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600" />
+              </div>
+              
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Jenis Transaksi</label>
+                <select id="tx-type" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600 font-medium">
+                  <option value="Penjualan Produk (Kas Masuk)">Penjualan Produk (Kas Masuk)</option>
+                  <option value="Pembelian Bahan Baku (Kas Keluar)">Pembelian Bahan Baku (Kas Keluar)</option>
+                  <option value="Utang / Piutang Operasional">Utang / Piutang Operasional</option>
+                  <option value="Biaya Listrik / Air / Sewa">Biaya Listrik / Air / Sewa</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nominal (Rp)</label>
+                <input type="number" id="tx-amount" required min="1000" placeholder="Contoh: 150000" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Keterangan / Item</label>
+                <input type="text" id="tx-desc" required placeholder="Contoh: Pembelian Biji Kopi Robusta 5kg" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600" />
+              </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+              <label class="block font-bold text-slate-800">Klasifikasi Rekening / Pengeluaran:</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center gap-2 p-2.5 bg-white border border-brand-500 rounded-lg cursor-pointer">
+                  <input type="radio" name="account_type" value="usaha" checked class="text-brand-600">
+                  <div>
+                    <span class="font-bold text-brand-900 block">Transaksi Usaha</span>
+                    <span class="text-[10px] text-slate-400">Masuk ke Buku Kas &amp; Credit Score</span>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                  <input type="radio" name="account_type" value="pribadi" class="text-rose-600">
+                  <div>
+                    <span class="font-bold text-slate-700 block">Transaksi Pribadi</span>
+                    <span class="text-[10px] text-slate-400">Pengeluaran Rumah Tangga</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Unggah Foto Nota / Bukti Transfer</label>
+              <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:bg-slate-50 cursor-pointer">
+                <i data-lucide="camera" class="w-6 h-6 text-slate-400 mx-auto mb-1"></i>
+                <span class="text-xs text-brand-700 font-semibold">Klik untuk foto struk / pilih file nota fisik</span>
+                <p class="text-[10px] text-slate-400 mt-0.5">JPG, PNG, atau PDF (Otomatis diekstraksi ke hash)</p>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i data-lucide="shield-plus" class="w-4 h-4"></i> Catat &amp; Terbitkan Cryptographic Hash
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-5" class="screen-view py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Buku Kas Digital: Triple-Entry Ledger</h2>
+            <p class="text-xs text-slate-500">Setiap entri memuat validasi pihak ketiga kriptografis yang anti-manipulasi (immutability).</p>
+          </div>
+          <button onclick="goToScreen('screen-4')" class="px-3.5 py-2 bg-brand-700 text-white text-xs font-bold rounded-lg hover:bg-brand-800 flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Catat Transaksi Baru
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-900 text-white font-bold">
+                <tr>
+                  <th class="p-3.5">BLOK / TANGGAL</th>
+                  <th class="p-3.5">DESKRIPSI TRANSAKSI</th>
+                  <th class="p-3.5">JENIS / AKUN</th>
+                  <th class="p-3.5">NOMINAL</th>
+                  <th class="p-3.5">ENTRI KE-3 (CRYPTOGRAPHIC HASH)</th>
+                  <th class="p-3.5 text-right">STATUS VALIDASI</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body" class="divide-y divide-slate-100 font-mono">
+                </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="screen-6" class="screen-view py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Laporan Finansial Otomatis</h2>
+            <p class="text-xs text-slate-500">Standar SAK EMKM berbasis rekam transaksi digital valid.</p>
+          </div>
+          
+          <div class="flex items-center gap-1 bg-slate-200 p-1 rounded-xl text-xs font-bold text-slate-600">
+            <button onclick="switchReportTab('labarugi', this)" class="report-tab-btn px-3 py-1.5 rounded-lg bg-white text-brand-900 shadow-sm">Laba Rugi</button>
+            <button onclick="switchReportTab('aruskas', this)" class="report-tab-btn px-3 py-1.5 rounded-lg hover:text-slate-900">Arus Kas</button>
+            <button onclick="switchReportTab('neraca', this)" class="report-tab-btn px-3 py-1.5 rounded-lg hover:text-slate-900">Neraca</button>
+          </div>
+        </div>
+
+        <div id="report-labarugi" class="report-view active grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm text-slate-900 border-b pb-2">Laporan Laba Rugi (Agustus 2026)</h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between py-1.5 font-bold text-slate-800">
+                <span>Pendapatan Operasional Usaha</span>
+                <span class="text-emerald-600">Rp 48.750.000</span>
+              </div>
+              <div class="flex justify-between py-1 text-slate-600 pl-4">
+                <span>- Beban Pokok Penjualan (HPP Bahan Baku)</span>
+                <span class="text-rose-600">(Rp 14.200.000)</span>
+              </div>
+              <div class="flex justify-between py-1 text-slate-600 pl-4">
+                <span>- Beban Gaji Karyawan (2 Orang)</span>
+                <span class="text-rose-600">(Rp 5.500.000)</span>
+              </div>
+              <div class="flex justify-between py-1 text-slate-600 pl-4">
+                <span>- Beban Listrik, Air &amp; Gas</span>
+                <span class="text-rose-600">(Rp 3.700.000)</span>
+              </div>
+              <div class="flex justify-between py-2 border-t-2 border-slate-900 font-extrabold text-sm text-brand-900">
+                <span>LABA BERSIH OPERASIONAL (NET PROFIT)</span>
+                <span>Rp 25.350.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm text-slate-900">Tren Pendapatan vs Beban (Q2-Q3 2026)</h3>
+            <div class="h-44 flex items-end justify-between gap-3 pt-6 px-2 border-b border-slate-100">
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-full bg-emerald-500 rounded-t h-28" title="Pendapatan: Rp 38M"></div>
+                <span class="text-[10px] text-slate-400">Mei</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-full bg-rose-400 rounded-t h-16" title="Beban: Rp 20M"></div>
+                <span class="text-[10px] text-slate-400">Beban</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-full bg-emerald-500 rounded-t h-32" title="Pendapatan: Rp 44M"></div>
+                <span class="text-[10px] text-slate-400">Jun</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-full bg-rose-400 rounded-t h-18" title="Beban: Rp 22M"></div>
+                <span class="text-[10px] text-slate-400">Beban</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-full bg-emerald-600 rounded-t h-36" title="Pendapatan: Rp 48.7M"></div>
+                <span class="text-[10px] text-slate-900 font-bold">Agt</span>
+              </div>
+            </div>
+            <div class="flex justify-center gap-4 text-[10px] font-bold">
+              <span class="flex items-center gap-1 text-emerald-600"><span class="w-2.5 h-2.5 bg-emerald-500 rounded"></span> Pendapatan</span>
+              <span class="flex items-center gap-1 text-rose-600"><span class="w-2.5 h-2.5 bg-rose-400 rounded"></span> Beban</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="screen-7" class="screen-view py-8">
+      <div class="max-w-5xl mx-auto px-4 space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Modul Pemisahan Kas Bisnis vs Pribadi</h2>
+          <p class="text-xs text-slate-500">Mencegah kebocoran dana usaha untuk kebutuhan konsumtif rumah tangga.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm text-slate-900">Komposisi Pengeluaran Bulan Ini</h3>
+            <div class="flex items-center justify-center py-4">
+              <div class="w-36 h-36 rounded-full border-8 border-brand-600 border-t-rose-500 flex items-center justify-center flex-col">
+                <span class="text-xl font-extrabold text-slate-900">82%</span>
+                <span class="text-[9px] text-slate-400">Kas Usaha</span>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between p-2 bg-brand-50 rounded-lg">
+                <span class="font-bold text-brand-900">Operasional Bisnis (82%)</span>
+                <span class="font-semibold text-brand-700">Rp 23.400.000</span>
+              </div>
+              <div class="flex justify-between p-2 bg-rose-50 rounded-lg">
+                <span class="font-bold text-rose-900">Pengeluaran Pribadi Terisolasi (18%)</span>
+                <span class="font-semibold text-rose-700">Rp 5.120.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-amber-50 border border-amber-200 p-5 rounded-2xl space-y-2">
+              <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> Rekomendasi Smart AI
+              </div>
+              <p class="text-xs text-amber-800 leading-relaxed">
+                Terdeteksi 1 transaksi pribadi (Rp 150.000 - Belanja Swalayan) yang menggunakan saldo kasir usaha pada 28 Agustus.
+              </p>
+              <button onclick="alert('Transaksi berhasil dialihkan dari buku kas usaha ke rekening penarikan prive pribadi.')" class="mt-2 px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-bold hover:bg-amber-700">
+                Pindahkan ke Penarikan Prive Pribadi
+              </button>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
+              <h4 class="font-bold text-slate-800">Manfaat Pemisahan Rekening:</h4>
+              <ul class="space-y-2 text-slate-600 list-disc list-inside">
+                <li>Perhitungan margin laba bersih murni tanpa bias biaya dapur.</li>
+                <li>Meningkatkan skor creditworthiness hingga +45 poin di perbankan.</li>
+                <li>Lolos verifikasi kelayakan subsidi bunga KUR.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-8" class="screen-view py-8">
+      <div class="max-w-4xl mx-auto px-4 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full">OJK Standardized Framework</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Alternative Credit Scoring Report</h2>
+          <p class="text-xs text-slate-500">Penilaian kelayakan kredit berbasis riwayat transaksi digital real-time &amp; blockchain.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 text-center space-y-3">
+            <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+              <div class="w-full h-full rounded-full border-8 border-emerald-500 border-b-slate-100 flex items-center justify-center flex-col">
+                <span class="text-4xl font-extrabold text-slate-900">790</span>
+                <span class="text-xs font-bold text-emerald-600">Sangat Baik (A+)</span>
+              </div>
+            </div>
+            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 font-extrabold rounded-full text-xs">
+              LAYAK PEMBIAYAAN (BANKABLE)
+            </span>
+          </div>
+
+          <div class="md:col-span-7 space-y-4 text-xs">
+            <h4 class="font-bold text-slate-800 uppercase tracking-wider">Faktor Penilaian Kredibilitas:</h4>
+            
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-semibold text-slate-700">
+                <span>Konsistensi Arus Kas (Cashflow Stability)</span>
+                <span class="text-emerald-600 font-bold">95/100</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-emerald-500 h-full" style="width: 95%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-semibold text-slate-700">
+                <span>Integritas Pembukuan (Blockchain Hash Ledger)</span>
+                <span class="text-emerald-600 font-bold">100/100</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-emerald-500 h-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-semibold text-slate-700">
+                <span>Disiplin Pemisahan Rekening Usaha</span>
+                <span class="text-brand-600 font-bold">84/100</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-brand-500 h-full" style="width: 84%"></div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="goToScreen('screen-10')" class="w-full py-3 bg-chain-700 hover:bg-chain-800 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Ajukan Pinjaman KUR dengan Skor Ini
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-9" class="screen-view py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        <div class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-brand-500 text-slate-900 flex items-center justify-center font-bold">
+              <i data-lucide="landmark" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold">Portal Lembaga Pembiayaan &amp; Verifikasi Bank</h2>
+              <p class="text-xs text-slate-400">Desk Auditor: <strong>Bank Mitra Konsorsium OJK</strong></p>
+            </div>
+          </div>
+          <span class="px-3 py-1 bg-brand-400/20 border border-brand-400/40 text-brand-300 rounded-lg text-xs font-semibold">
+            Audit API: Connected
+          </span>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex justify-between items-center border-b pb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">Permohonan Audit UMKM: Warung Kopi &amp; Roti Sejahtera</h3>
+              <p class="text-xs text-slate-500">Debitur: <strong>Isna Mazayana</strong> &bull; ID: #DEB-2026-08129 &bull; Skor: <strong>790 (Sangat Layak)</strong></p>
+            </div>
+            <button onclick="auditBlockchainLedger()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition">
+              <i data-lucide="check-check" class="w-4 h-4"></i> Audit Keabsahan Blockchain (1-Klik)
+            </button>
+          </div>
+
+          <div id="audit-result-box" class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+            <div class="flex items-center gap-2 font-bold text-slate-800">
+              <i data-lucide="shield" class="w-4 h-4 text-brand-600"></i> Hasil Uji Kriptografi Rantai Blok:
+            </div>
+            <p class="text-slate-600">
+              Status 421 transaksi periode Mei - Agustus 2026: <strong>100% Cocok dengan Master Ledger Triple-Entry</strong>. Tidak ditemukan manipulasi angka penjualan.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="screen-10" class="screen-view py-8">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-md space-y-6">
+          
+          <div class="space-y-1 border-b pb-4">
+            <h3 class="font-bold text-lg text-slate-900">Pengajuan Kredit Usaha Rakyat (KUR / UMi)</h3>
+            <p class="text-xs text-slate-500">Data laporan finansial dan hash ledger akan dikirimkan otomatis via secure API.</p>
+          </div>
+
+          <form onsubmit="handleCreditApplication(event)" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Pilih Bank / Fintech Mitra</label>
+              <select class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600 font-medium">
+                <option>Bank Rakyat Indonesia (BRI) - KUR Mikro</option>
+                <option>Bank Mandiri - KUR Sektor Produksi</option>
+                <option>Bank Syariah Indonesia (BSI) - KUR Syariah</option>
+                <option>PT Pegadaian (Persero) - Pembiayaan UMi</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Plafon Pengajuan (Rp)</label>
+                <input type="number" required value="50000000" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tenor Pembayaran</label>
+                <select class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-brand-600">
+                  <option>12 Bulan (1 Tahun)</option>
+                  <option>24 Bulan (2 Tahun)</option>
+                  <option>36 Bulan (3 Tahun)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-4 bg-brand-50 border border-brand-200 rounded-xl space-y-2">
+              <span class="font-bold text-brand-900 block flex items-center gap-1.5">
+                <i data-lucide="paperclip" class="w-4 h-4 text-brand-700"></i> Lampiran Otomatis Sistem (Siap Dikirim):
+              </span>
+              <ul class="space-y-1 text-[11px] text-brand-800 list-disc list-inside">
+                <li>Pemilik Terdaftar: <strong>Isna Mazayana</strong></li>
+                <li>Laporan Laba Rugi &amp; Arus Kas Terverifikasi (Auto-Generated)</li>
+                <li>Data Skor Kredit Alternatif OJK: <strong>790 (A+)</strong></li>
+                <li>Digital Hash Blockchain Signature Debitur</li>
+              </ul>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-chain-600 to-brand-700 hover:from-chain-700 hover:to-brand-800 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Kirim Berkas Pengajuan ke Bank
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-11" class="screen-view py-8">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Kolaborasi Pentahelix &amp; Modul Pendampingan</h2>
+          <p class="text-xs text-slate-500">Sinergi Akademisi, Komunitas Koperasi, Bisnis, Pemerintah, dan Media.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-sm text-slate-900">Modul Literasi Finansial</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Panduan praktis akuntansi pemula, manajemen perputaran modal, dan tata kelola pajak UMKM.</p>
+            <button onclick="alert('Membuka video modul interaktif literasi keuangan.')" class="text-xs font-bold text-brand-700 hover:underline">Pelajari Modul &rarr;</button>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-sm text-slate-900">Konsultasi Akademisi &amp; Inkubator</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Terhubung langsung dengan mentor dosen pembimbing kampus dan konsultan PLUT-KUMKM.</p>
+            <button onclick="alert('Menghubungkan ke chat konsultasi mentor bisnis.')" class="text-xs font-bold text-brand-700 hover:underline">Chat Mentor &rarr;</button>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-sm text-slate-900">Forum Komunitas Daerah</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Ruang temu bisnis antar pelaku usaha lokal untuk memperluas jejaring rantai pasok.</p>
+            <button onclick="alert('Membuka ruang diskusi forum komunitas UMKM.')" class="text-xs font-bold text-brand-700 hover:underline">Gabung Forum &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-12" class="screen-view py-8">
+      <div class="max-w-4xl mx-auto px-4 space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Profil Usaha &amp; Sertifikat Digital</h2>
+          <p class="text-xs text-slate-500">Bukti keabsahan dan transparansi pembukuan berbasis rantai blok.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border-4 border-slate-900 shadow-2xl space-y-6 relative overflow-hidden">
+          <div class="flex justify-between items-start border-b-2 border-slate-900 pb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                <i data-lucide="award" class="w-7 h-7 text-amber-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 uppercase tracking-tight">Sertifikat Transparansi Finansial</h3>
+                <p class="text-xs text-slate-500">Standar Protokol Akuntansi Terdistribusi UMKM Chain</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-800 font-extrabold rounded-lg text-xs">LEVEL: GRADE A+</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <p class="text-slate-400 font-bold uppercase text-[10px]">Nama Usaha &amp; Pemilik:</p>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">Warung Kopi &amp; Roti Sejahtera (Isna Mazayana)</p>
+            </div>
+            <div>
+              <p class="text-slate-400 font-bold uppercase text-[10px]">Status Legalitas:</p>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">NIB 12093847291 (Terdaftar OSS RBA)</p>
+            </div>
+            <div>
+              <p class="text-slate-400 font-bold uppercase text-[10px]">Alamat Operasional:</p>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">Jl. Pemuda No. 88, Semarang, Jawa Tengah</p>
+            </div>
+            <div>
+              <p class="text-slate-400 font-bold uppercase text-[10px]">Root Blockchain Smart Contract:</p>
+              <p class="font-mono text-[11px] text-brand-800 font-bold mt-0.5">0x71C...49A2bB</p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-[11px] text-slate-400 italic">Sertifikat ini sah dan dapat diverifikasi langsung oleh seluruh konsorsium perbankan OJK.</p>
+            <button onclick="window.print()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
+              <i data-lucide="download" class="w-4 h-4"></i> Unduh / Cetak Sertifikat (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+      <p class="font-medium text-slate-300">
+        &copy; 2026 Developed by Isna Mazayana. All Rights Reserved.
+      </p>
+      
+      <div class="flex gap-4">
+        <button onclick="goToScreen('screen-1')" class="hover:text-white transition">Beranda</button>
+        <button onclick="goToScreen('screen-3')" class="hover:text-white transition">Dashboard</button>
+        <button onclick="goToScreen('screen-9')" class="hover:text-white transition">Portal Bank</button>
+        <button onclick="goToScreen('screen-12')" class="hover:text-white transition">Sertifikasi</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentRole = 'umkm'; // 'umkm' atau 'bank'
+
+    let transactionsLedger = [
+      {
+        block: '#40291',
+        date: '2026-08-31',
+        desc: 'Penjualan Kopi & Roti Kasir (Shift Pagi)',
+        type: 'Penjualan (Kas Masuk)',
+        acc: 'Usaha',
+        amount: 1450000,
+        isIncome: true,
+        hash: '0x3a9f...88c2'
+      },
+      {
+        block: '#40290',
+        date: '2026-08-30',
+        desc: 'Pembelian Tepung Gandum & Mentega',
+        type: 'Bahan Baku (Kas Keluar)',
+        acc: 'Usaha',
+        amount: 850000,
+        isIncome: false,
+        hash: '0x9c41...10fe'
+      },
+      {
+        block: '#40289',
+        date: '2026-08-30',
+        desc: 'Belanja Keperluan Dapur Rumah',
+        type: 'Belanja Pribadi',
+        acc: 'Pribadi (Terpisah)',
+        amount: 250000,
+        isIncome: false,
+        hash: '0x6e22...b13a'
+      }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLedgerTable();
+      lucide.createIcons();
+    });
+
+    // 1. Fungsi Navigasi Layar
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if(target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if(btn.getAttribute('data-screen') === screenId) {
+          btn.className = "nav-link px-3 py-2 rounded-lg text-brand-700 bg-brand-50 font-bold transition";
+        } else {
+          btn.className = "nav-link px-3 py-2 rounded-lg hover:text-brand-700 hover:bg-slate-100 transition";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // 2. Pemilihan Role
+    function selectRole(role) {
+      currentRole = role;
+      const btnUmkm = document.getElementById('role-btn-umkm');
+      const btnBank = document.getElementById('role-btn-bank');
+      const labelText = document.getElementById('pass-label-text');
+      const errorMsg = document.getElementById('login-error-msg');
+      const passInput = document.getElementById('portal-password');
+
+      errorMsg.classList.add('hidden');
+      passInput.value = '';
+
+      if(role === 'umkm') {
+        btnUmkm.className = "p-3 border-2 border-brand-600 bg-brand-50 text-brand-900 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition";
+        btnBank.className = "p-3 border-2 border-slate-200 bg-white text-slate-600 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition hover:border-slate-300";
+        labelText.innerText = 'Kata Sandi Pelaku UMKM';
+      } else {
+        btnBank.className = "p-3 border-2 border-chain-600 bg-chain-50 text-chain-900 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition";
+        btnUmkm.className = "p-3 border-2 border-slate-200 bg-white text-slate-600 font-bold text-xs rounded-xl flex flex-col items-center gap-1.5 transition hover:border-slate-300";
+        labelText.innerText = 'Kata Sandi Lembaga Bank';
+      }
+      lucide.createIcons();
+    }
+
+    // 3. Logika Autentikasi dengan Validasi Sandi
+    function handleAuthLogin(e) {
+      e.preventDefault();
+      const enteredPassword = document.getElementById('portal-password').value;
+      const errorMsg = document.getElementById('login-error-msg');
+
+      if(currentRole === 'umkm') {
+        if(enteredPassword === 'umkmmajujaya') {
+          errorMsg.classList.add('hidden');
+          document.getElementById('user-badge').classList.remove('hidden');
+          document.getElementById('current-role-text').innerText = 'Pelaku UMKM (Isna Mazayana)';
+          goToScreen('screen-3');
+        } else {
+          errorMsg.innerText = 'Kata sandi salah! Akses ditolak.';
+          errorMsg.classList.remove('hidden');
+        }
+      } else if(currentRole === 'bank') {
+        if(enteredPassword === 'bantuumkm') {
+          errorMsg.classList.add('hidden');
+          document.getElementById('user-badge').classList.remove('hidden');
+          document.getElementById('current-role-text').innerText = 'Bank Officer Desk (Aktif)';
+          goToScreen('screen-9');
+        } else {
+          errorMsg.innerText = 'Kata sandi otoritas Bank salah! Akses ditolak.';
+          errorMsg.classList.remove('hidden');
+        }
+      }
+    }
+
+    // 4. Render Ledger Table
+    function renderLedgerTable() {
+      const tbody = document.getElementById('ledger-table-body');
+      tbody.innerHTML = transactionsLedger.map(t => {
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-3.5">
+              <span class="font-bold text-brand-700">${t.block}</span>
+              <p class="text-[10px] text-slate-400 font-sans">${t.date}</p>
+            </td>
+            <td class="p-3.5 font-sans font-medium text-slate-800">${t.desc}</td>
+            <td class="p-3.5 font-sans">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.acc.includes('Usaha') ? 'bg-brand-50 text-brand-800' : 'bg-rose-50 text-rose-800'}">
+                ${t.acc}
+              </span>
+            </td>
+            <td class="p-3.5 font-bold ${t.isIncome ? 'text-emerald-600' : 'text-rose-600'}">
+              ${t.isIncome ? '+' : '-'} Rp ${t.amount.toLocaleString('id-ID')}
+            </td>
+            <td class="p-3.5 font-mono text-[11px] text-chain-700 bg-slate-50">
+              ${t.hash}
+            </td>
+            <td class="p-3.5 text-right font-sans">
+              <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-[10px]">
+                ✓ Validated
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // 5. Input Transaksi Baru
+    function handleSaveTransaction(e) {
+      e.preventDefault();
+      const date = document.getElementById('tx-date').value;
+      const desc = document.getElementById('tx-desc').value;
+      const type = document.getElementById('tx-type').value;
+      const amount = parseInt(document.getElementById('tx-amount').value);
+      const acc = document.querySelector('input[name="account_type"]:checked').value;
+      
+      const isIncome = type.includes('Kas Masuk');
+      const randomHex = Math.random().toString(16).substring(2, 8);
+      const newHash = `0x${randomHex}...${Math.random().toString(16).substring(2, 6)}`;
+      const nextBlockNumber = `#4029${transactionsLedger.length + 1}`;
+
+      const newTx = {
+        block: nextBlockNumber,
+        date,
+        desc,
+        type,
+        acc: acc === 'usaha' ? 'Usaha' : 'Pribadi (Terpisah)',
+        amount,
+        isIncome,
+        hash: newHash
+      };
+
+      transactionsLedger.unshift(newTx);
+      renderLedgerTable();
+
+      alert(`✅ Transaksi Berhasil Dicatat!\n\nBlok: ${nextBlockNumber}\nCryptographic Hash: ${newHash}\nStatus: Tercatat Permanen di Triple-Entry Blockchain.`);
+      
+      goToScreen('screen-5');
+    }
+
+    // 6. Switch Tab Laporan
+    function switchReportTab(type, btn) {
+      document.querySelectorAll('.report-tab-btn').forEach(b => {
+        b.className = "report-tab-btn px-3 py-1.5 rounded-lg hover:text-slate-900";
+      });
+      btn.className = "report-tab-btn px-3 py-1.5 rounded-lg bg-white text-brand-900 shadow-sm";
+
+      if(type !== 'labarugi') {
+        alert(`Tab Laporan ${type.toUpperCase()} siap diekspor dalam format SAK EMKM standar.`);
+      }
+    }
+
+    // 7. Audit Bank
+    function auditBlockchainLedger() {
+      const box = document.getElementById('audit-result-box');
+      box.innerHTML = `
+        <div class="flex items-center gap-2 font-bold text-emerald-800">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> HASIL AUDIT SELESAI (0.42 Detik):
+        </div>
+        <p class="text-emerald-900">
+          Semua blok data terverifikasi identik dengan node konsorsium. <strong>Rekomendasi Loan Officer: Disetujui untuk Penyaluran KUR Mikro Rp 50.000.000 atas nama debitur Isna Mazayana.</strong>
+        </p>
+      `;
+      lucide.createIcons();
+    }
+
+    // 8. Pengajuan Kredit
+    function handleCreditApplication(e) {
+      e.preventDefault();
+      alert('🚀 Pengajuan Berhasil Terkirim!\n\nLaporan keuangan dan bukti Triple-Entry Blockchain atas nama Isna Mazayana telah diteruskan langsung ke sistem Loan Officer Bank.');
+      goToScreen('screen-3');
+    }
+  </script>
+</body>
+</html>
